@@ -257,15 +257,13 @@ class SentencePreprocessor:
         if not isinstance(text, str):
             raise IncorrectArgumentError("Incorrect input value")
 
-        text = ' '.join(text.split())
+        text = ' '.join(text.replace('\n', ' ').split())
 
         current_sentence = ''
         sentences = []
-        index = 0
 
-        while index < len(text):
+        for index, _ in enumerate(text):
             current_sentence += text[index]
-            index += 1
 
             if ((index + 1) < len(text)
                 and text[index].isspace()
@@ -274,8 +272,7 @@ class SentencePreprocessor:
                     sentences.append(Sentence(current_sentence.strip(), len(sentences)))
                     current_sentence = ''
 
-        if current_sentence:
-            sentences.append(Sentence(current_sentence.strip(), len(sentences)))
+        sentences.append(Sentence(current_sentence.strip(), len(sentences)))
 
         return tuple(sentences)
 
