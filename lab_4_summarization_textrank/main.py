@@ -266,13 +266,15 @@ class SentencePreprocessor:
             current_sentence += text[index]
 
             if ((index + 1) < len(text)
-                and text[index].isspace()
-                and text[index + 1].isupper()
+                and text[index].endswith((".", "!", "?"))
+                and text[index + 1].isspace()
+                and text[index + 2].isupper()
                 ):
                     sentences.append(Sentence(current_sentence.strip(), len(sentences)))
                     current_sentence = ''
 
-        sentences.append(Sentence(current_sentence.strip(), len(sentences)))
+        if current_sentence:
+            sentences.append(Sentence(current_sentence.strip(), len(sentences)))
 
         return tuple(sentences)
 
