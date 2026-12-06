@@ -31,7 +31,6 @@ def main() -> None:
 
     for sentence in sentences:
         print(sentence.get_preprocessed())
-        print(sentence.get_encoded())
 
     result = sentence_encoder
     assert result

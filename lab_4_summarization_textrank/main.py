@@ -257,15 +257,13 @@ class SentencePreprocessor:
         if not isinstance(text, str):
             raise IncorrectArgumentError("Incorrect input value")
 
-        text = ' '.join(text.replace('\n', ' ').split())
-
         current_sentence = ''
         sentences = []
 
         for index, _ in enumerate(text):
             current_sentence += text[index]
 
-            if ((index + 1) < len(text)
+            if ((index + 2) < len(text)
                 and text[index].endswith((".", "!", "?"))
                 and text[index + 1].isspace()
                 and text[index + 2].isupper()
